@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/lora";
+import "@fontsource-variable/lora/wght-italic.css";
 import content from "@/data/content.json";
 import "./globals.css";
 

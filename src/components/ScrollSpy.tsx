@@ -3,18 +3,22 @@
 import { useEffect } from "react";
 
 // Marks the header link of the section in view (aria-current) and adds .is-scrolled to the header
-// once the page leaves the top. A scroll listener instead of IntersectionObserver because the footer
-// is too short to ever reach the middle of the screen; at the bottom of the page the last link wins.
+// once the page leaves the top. Also hides the floating WhatsApp button over the booking section.
+// A scroll listener instead of IntersectionObserver because the footer is too short to ever reach
+// the middle of the screen; at the bottom of the page the last link wins.
 export default function ScrollSpy() {
   useEffect(() => {
     const header = document.querySelector("header");
     const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav-links a")];
     const sections = links.map((link) => document.querySelector(link.hash));
+    const booking = document.getElementById("randevu");
     let frame = 0;
 
     const update = () => {
       frame = 0;
       header?.classList.toggle("is-scrolled", window.scrollY > 0);
+      const rect = booking?.getBoundingClientRect();
+      document.body.classList.toggle("hide-wa", !!rect && rect.top < window.innerHeight && rect.bottom > 0);
 
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let active = atBottom ? links.length - 1 : -1;
