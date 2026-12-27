@@ -242,7 +242,7 @@
       {
         "heading": "Çerezler",
         "paragraphs": [
-          "Web sitemiz çerez kullanmaz. Reklam, izleme veya analiz aracı bulunmaz. Yazı tipleri cihazınızın kendi sistem fontlarından kullanıldığı için harici bir yazı tipi servisine de istek gönderilmez."
+          "Web sitemiz çerez kullanmaz. Reklam, izleme veya analiz aracı bulunmaz. Yazı tipleri sitenin kendi sunucusundan yüklenir, harici bir yazı tipi servisine istek gönderilmez."
         ],
         "items": []
       },
